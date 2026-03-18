@@ -1,0 +1,331 @@
+:root {
+	/* Senja primary purple scale */
+	--primary-50: #CAA0FF;
+	--primary-100: #BF8CFE;
+	--primary-200: #A863FE;
+	--primary-300: #923AFE;
+	--primary-400: #7B12FE;
+	--primary-500: #6701E6;
+	--primary-600: #4E01AE;
+	--primary-light: #9138FF;
+
+	/* Grays (Tailwind standard, matches Senja) */
+	--gray-50: #f9fafb;
+	--gray-100: #f3f4f6;
+	--gray-200: #e5e7eb;
+	--gray-300: #d1d5db;
+	--gray-400: #9ca3af;
+	--gray-500: #6b7280;
+	--gray-600: #4b5563;
+	--gray-700: #374151;
+	--gray-800: #1f2937;
+	--gray-900: #111827;
+
+	--white: #ffffff;
+	--black: #000000;
+
+	--green-500: #1EB37A;
+	--amber-500: #FBBF24;
+	--blue-500: #3b82f6;
+	--red-500: #ef4444;
+
+	/* Fonts */
+	--font-body: 'DM Sans', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+	--font-heading: 'Bricolage Grotesque', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+	--font-accent: 'Caveat', serif;
+
+	/* Shadows (matches Senja/Tailwind) */
+	--shadow-sm: 0 1px 2px 0 rgb(0 0 0 / .05);
+	--shadow: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);
+	--shadow-md: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
+	--shadow-lg: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
+	--shadow-xl: 0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1);
+
+	/* Radii (matches Senja/Tailwind) */
+	--radius-sm: 4px;
+	--radius-md: 6px;
+	--radius-lg: 8px;
+	--radius-xl: 12px;
+	--radius-2xl: 16px;
+	--radius-3xl: 24px;
+	--radius-full: 9999px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	font-family: var(--font-body);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body {
+	background: var(--white);
+	color: var(--gray-800);
+	line-height: 1.5;
+	min-height: 100dvh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-heading);
+}
+
+button {
+	font-family: inherit;
+	cursor: pointer;
+	border: none;
+	background: none;
+}
+
+input,
+textarea,
+select {
+	font-family: inherit;
+	font-size: inherit;
+}
+
+a {
+	color: var(--primary-500);
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+/* Utility classes */
+.container {
+	width: 100%;
+	max-width: 1120px;
+	margin: 0 auto;
+	padding: 0 24px;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	font-weight: 600;
+	font-size: 15px;
+	padding: 12px 24px;
+	border-radius: var(--radius-md);
+	transition: all 0.15s ease;
+}
+
+.btn-primary {
+	background: var(--primary-500);
+	color: var(--white);
+}
+
+.btn-primary:hover {
+	background: var(--primary-600);
+	box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+	background: var(--primary-600);
+	transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+	background: var(--primary-50);
+	cursor: not-allowed;
+	transform: none;
+	box-shadow: none;
+}
+
+.btn-secondary {
+	background: var(--white);
+	color: var(--gray-700);
+	border: 1px solid var(--gray-200);
+}
+
+.btn-secondary:hover {
+	background: var(--gray-50);
+	border-color: var(--gray-300);
+}
+
+.btn-lg {
+	padding: 16px 32px;
+	font-size: 17px;
+	border-radius: var(--radius-lg);
+}
+
+.badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 12px;
+	font-size: 13px;
+	font-weight: 500;
+	border-radius: var(--radius-full);
+	background: #eee0ff;
+	color: var(--primary-500);
+}
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 8px 16px;
+	font-size: 14px;
+	font-weight: 500;
+	border-radius: var(--radius-full);
+	border: 1.5px solid var(--gray-200);
+	background: var(--white);
+	color: var(--gray-600);
+	cursor: pointer;
+	transition: all 0.15s ease;
+	user-select: none;
+}
+
+.chip:hover {
+	border-color: var(--primary-100);
+	background: #f5f3ff;
+}
+
+.chip.selected {
+	border-color: var(--primary-500);
+	background: #eee0ff;
+	color: var(--primary-500);
+}
+
+.card {
+	background: var(--white);
+	border: 1px solid var(--gray-200);
+	border-radius: var(--radius-xl);
+	padding: 24px;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+	border-color: var(--gray-300);
+	box-shadow: var(--shadow-sm);
+}
+
+/* Animations */
+@keyframes fadeIn {
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.5; }
+}
+
+@keyframes spin {
+	to { transform: rotate(360deg); }
+}
+
+@keyframes slideUp {
+	from { opacity: 0; transform: translateY(20px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+	animation: fadeIn 0.4s ease forwards;
+}
+
+.slide-up {
+	animation: slideUp 0.5s ease forwards;
+}
+
+/*
+ * Senja-style shimmer CTA button
+ * Matches senja.io — rotating conic-gradient border beam + blurred backdrop.
+ * Uses transform:rotate (Framer Motion approach) for cross-browser compat.
+ */
+
+@keyframes shimmer-spin {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
+}
+
+.shimmer-btn-outer {
+	position: relative;
+	display: inline-flex;
+	border-radius: 19px;
+	padding: 4px;
+	background-color: rgba(255, 255, 255, 0.1);
+	border: 0.5px solid rgba(255, 255, 255, 0.2);
+	box-shadow:
+		0px 0.6px 1.08px -0.83px rgba(0, 0, 0, 0.05),
+		0px 2.3px 4.1px -1.67px rgba(0, 0, 0, 0.05),
+		0px 10px 18px -2.5px rgba(0, 0, 0, 0.05);
+	overflow: hidden;
+}
+
+/* Shimmer layer — rotating conic gradient beam */
+.shimmer-btn-outer > .shimmer-beam {
+	position: absolute;
+	inset: 0;
+	border-radius: 19px;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.shimmer-btn-outer > .shimmer-beam::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: conic-gradient(
+		from -55deg at 50% 50%,
+		transparent 309deg,
+		#CBA3FF 335deg,
+		transparent 351deg
+	);
+	animation: shimmer-spin 4s linear infinite;
+}
+
+/* Blur backdrop (sits between shimmer and button) */
+.shimmer-btn-outer > .shimmer-blur {
+	position: absolute;
+	inset: 1px;
+	border-radius: 18px;
+	background-color: #EEE0FF;
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	pointer-events: none;
+	z-index: 2;
+}
+
+/* Inner button */
+.shimmer-btn-inner {
+	position: relative;
+	z-index: 5;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding: 14px 28px;
+	border-radius: 16px;
+	border: 1px solid rgba(255, 255, 255, 0.5);
+	background: linear-gradient(180deg, #9954F2 0%, #6701EF 100%);
+	color: white;
+	font-family: var(--font-heading);
+	font-size: 17px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: opacity 0.15s ease;
+	white-space: nowrap;
+}
+
+.shimmer-btn-inner:hover {
+	opacity: 0.92;
+}
+
+.shimmer-btn-inner:active {
+	transform: scale(0.98);
+}
+
+.shimmer-btn-inner:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	transform: none;
+}
