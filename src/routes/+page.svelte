@@ -22,6 +22,7 @@
 		error = '';
 		isAnalyzing = true;
 		step = 'analyzing';
+		window.scrollTo({ top: 0, behavior: 'smooth' });
 
 		try {
 			const res = await fetch('/api/analyze', {
@@ -108,8 +109,27 @@
 		currentAnalysis = analysis;
 		currentPreferences = preferences;
 
+		// Scroll to top so the user sees the generating state
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+
 		chat.sendMessage({ text: 'Generate 100 product ideas' });
 	}
+
+	// Scroll to results once the first idea appears
+	let hasScrolledToResults = false;
+
+	$effect(() => {
+		if (ideas.length > 0 && !hasScrolledToResults) {
+			hasScrolledToResults = true;
+			// Small delay to let the DOM render
+			requestAnimationFrame(() => {
+				document.getElementById('results')?.scrollIntoView({ behavior: 'smooth' });
+			});
+		}
+		if (step === 'generating' && ideas.length === 0) {
+			hasScrolledToResults = false;
+		}
+	});
 
 	let textBuffer = '';
 
