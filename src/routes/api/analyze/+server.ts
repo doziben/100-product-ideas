@@ -4,9 +4,16 @@ import { scrapeTweets } from '$lib/server/apify';
 import { buildAnalysisPrompt } from '$lib/server/prompts';
 import { generateText } from 'ai';
 import gateway from '$lib/server/ai';
+import { rateLimit } from '$lib/server/ratelimit';
 import type { TwitterAnalysis } from '$lib/types';
 
-export const POST: RequestHandler = async ({ request }) => {
+export const POST: RequestHandler = async ({ request, getClientAddress }) => {
+	const ip = getClientAddress();
+	const { allowed } = rateLimit(ip, { limit: 5, windowMs: 60_000 });
+	if (!allowed) {
+		throw error(429, 'Too many requests. Please wait a minute and try again.');
+	}
+
 	const body = await request.json();
 	const handle = body.handle?.trim()?.replace(/^@/, '');
 

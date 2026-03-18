@@ -3,9 +3,16 @@ import { error } from '@sveltejs/kit';
 import { buildGenerationPrompt } from '$lib/server/prompts';
 import { streamText, convertToModelMessages, type UIMessage } from 'ai';
 import gateway from '$lib/server/ai';
+import { rateLimit } from '$lib/server/ratelimit';
 import type { TwitterAnalysis, UserPreferences } from '$lib/types';
 
-export const POST: RequestHandler = async ({ request }) => {
+export const POST: RequestHandler = async ({ request, getClientAddress }) => {
+	const ip = getClientAddress();
+	const { allowed } = rateLimit(ip, { limit: 3, windowMs: 60_000 });
+	if (!allowed) {
+		throw error(429, 'Too many requests. Please wait a minute and try again.');
+	}
+
 	const body = await request.json();
 
 	const analysis: TwitterAnalysis = body.analysis;
